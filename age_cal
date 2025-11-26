@@ -1,0 +1,44 @@
+from datetime import date, datetime
+
+def calculate_international_age(birth_date_str):
+    """
+    사용자의 생년월일을 입력받아 현재 날짜 기준 만 나이를 계산합니다.
+    birth_date_str: 'YYYY-MM-DD' 형식의 문자열 (예: '1990-05-15')
+    """
+    try:
+        # 입력된 문자열을 date 객체로 변환합니다.
+        birth_date = datetime.strptime(birth_date_str, '%Y-%m-%d').date()
+    except ValueError:
+        return "❌ 날짜 형식이 잘못되었습니다. 'YYYY-MM-DD' 형식으로 다시 입력해 주세요."
+
+    today = date.today()
+
+    # 1. 태어난 해와 현재 해의 차이를 구하여 '만 나이'를 기본적으로 설정합니다.
+    age = today.year - birth_date.year
+
+    # 2. 생일이 지나지 않았는지 확인합니다.
+    # 오늘 날짜의 '월/일'이 태어난 날짜의 '월/일'보다 빠른 경우 (즉, 아직 생일이 지나지 않은 경우)
+    if (today.month, today.day) < (birth_date.month, birth_date.day):
+        age -= 1  # 나이에서 1을 뺍니다.
+
+    return age
+
+# --- 사용자 입력 및 출력 ---
+
+print("=== 📆 만 나이 계산기 ===")
+print("만 나이는 생일이 지나야 한 살이 더해집니다.")
+
+# 사용자에게 생년월일을 입력받습니다.
+user_birth_date = input("생년월일을 'YYYY-MM-DD' 형식으로 입력하세요 (예: 1995-10-25): ")
+
+# 만 나이를 계산합니다.
+result_age = calculate_international_age(user_birth_date)
+
+print("\n--- 계산 결과 ---")
+if isinstance(result_age, str):
+    print(result_age) # 오류 메시지 출력
+else:
+    print(f"입력된 생년월일: {user_birth_date}")
+    print(f"오늘 날짜: {date.today()}")
+    print(f"**현재 만 나이:** **{result_age} 세**")
+print("------------------")
